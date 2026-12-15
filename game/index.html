@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Take — Spot the Difference</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span class="eye"></span><span class="eye twin"></span></div>
+      <div>
+        <h1>DOUBLE TAKE</h1>
+        <p id="sceneName">Lantern Lane Market</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat remain"><label>LEFT TO FIND</label><strong id="remain">7</strong></div>
+      <div class="stat"><label>FOUND</label><strong id="foundCount">0 / 7</strong></div>
+      <div class="stat"><label>TIME</label><strong id="clock">2:30</strong></div>
+      <div class="stat"><label>SCORE</label><strong id="score">0</strong></div>
+      <div class="stat"><label>STREAK</label><strong id="streak">×1</strong></div>
+    </div>
+    <div class="actions">
+      <button id="hintBtn" title="Hint (H)">💡 Hint <span id="hints">3</span></button>
+      <button id="pauseBtn" title="Pause (P)">⏸</button>
+      <button id="soundBtn" title="Sound (M)">🔊</button>
+      <button id="restartBtn" title="Restart (R)">↻</button>
+    </div>
+  </header>
+
+  <div id="progress" aria-hidden="true"></div>
+
+  <main id="stage">
+    <figure class="panel">
+      <canvas id="left" width="640" height="480" aria-label="Original picture. Click a difference."></canvas>
+      <figcaption>ORIGINAL</figcaption>
+    </figure>
+    <div id="vs" aria-hidden="true">≠</div>
+    <figure class="panel">
+      <canvas id="right" width="640" height="480" aria-label="Changed picture. Click a difference."></canvas>
+      <figcaption>CHANGED</figcaption>
+    </figure>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="overlay"></div>
+  </main>
+
+  <footer id="bar">
+    <nav id="levels" aria-label="Scenes"></nav>
+    <p class="keys">Click either picture to mark a difference · <b>H</b> hint · <b>Arrows + Enter</b> keyboard hunt · <b>P</b> pause · <b>R</b> restart · wrong click −5s</p>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
